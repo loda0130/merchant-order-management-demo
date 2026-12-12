@@ -38,3 +38,17 @@
   .fulfill .line small { display: inline; margin-left: 6px; }
   .fulfill .dialog-actions, .fulfill .dialog-heading, .fulfill .confirm-body { padding: 12px; }
 }
+
+.fulfill .pickup-package { border:1px solid var(--color-line); border-radius:var(--radius-control); padding:14px; overflow-wrap:anywhere; }
+.fulfill .pickup-package p { margin:6px 0; color:var(--color-muted); }
+.fulfill .pickup-package .bulk-tools { margin:12px 0; padding-bottom:12px; border-bottom:1px solid var(--color-line); }
+.fulfill .pickup-package output { font-weight:600; }
+.fulfill select[name=origin] { max-width:100%; }
+
+.fulfill .pickup-add, .fulfill .added-order {display:flex;align-items:end;gap:10px}
+.fulfill .pickup-add .field, .fulfill .added-order .line {flex:1;min-width:0}
+.fulfill .added-order {align-items:center;border-top:1px solid var(--color-line);padding:10px 0}
+.fulfill .added-order .line {padding:0}
+.fulfill .pickup-feedback {overflow-wrap:anywhere;color:var(--color-muted)}
+.fulfill .pickup-feedback:empty {display:none}
+.fulfill .pickup-parcels {display:grid;gap:12px;min-width:0}

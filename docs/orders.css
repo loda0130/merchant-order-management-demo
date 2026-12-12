@@ -42,6 +42,7 @@ svg {vertical-align:middle;flex-shrink:0}
 #tabs .tab span {font-size:12px;color:var(--muted);background:#f1f4f8;padding:0 6px;border-radius:9px}
 #tabs .tab[aria-pressed=true] {border-color:var(--blue);color:var(--blue);font-weight:600}
 #tabs .tab[aria-pressed=true] span {color:var(--blue);background:var(--pale)}
+#tabs .tab:is([data-key="未发货"],[data-key="未入库"],[data-key="未上网"]) span {color:var(--color-danger)}
 #tabs .tab span.alert {background:var(--color-danger-soft)}
 #sort {flex-direction:row;gap:0}
 #sort select {border:none;width:auto;color:#53657c;font-size:12px;padding-inline:5px}
@@ -84,7 +85,15 @@ svg {vertical-align:middle;flex-shrink:0}
 .product {gap:12px}
 .product-art {display:block;width:56px;height:56px;border-radius:5px}
 .product-name,.amount {font-size:13px;font-weight:600}
-.qty {margin-left:7px;white-space:nowrap}
+.sku-summary {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;overflow-wrap:anywhere}
+.sku-summary>div {min-width:0}
+.qty {flex:none;display:inline-flex;align-items:baseline;justify-content:center;gap:3px;padding:4px 7px;min-width:46px;border-radius:5px;background:#edf3fa;color:#26496e;font-size:21px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty small {font-size:12px;font-weight:600}
+.qty.multi {background:#fff0df;color:#bf4200;box-shadow:inset 0 0 0 1px #ffc990;font-size:23px}
+@media(min-width:1041px) and (max-width:1399px){
+  .qty {padding-inline:4px;min-width:38px;gap:1px}
+  .sku-summary {gap:3px}
+}
 .order-no {display:flex;gap:4px;align-items:center}
 #grid .order-id {color:var(--color-text);font-size:13px;font-weight:600;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:0}
 #grid .order-id:hover {color:var(--blue)}
@@ -107,6 +116,7 @@ svg {vertical-align:middle;flex-shrink:0}
 .waiting {color:#af6900}.failed {color:var(--color-danger)}.cancelled {color:var(--muted)}.ok {color:var(--color-success)}
 .statusline .note {max-width:110px;overflow:hidden;text-overflow:ellipsis;display:block;color:#63768f;text-align:left}
 .note svg {margin-right:3px}
+.deadline.safe {color:var(--color-success)}
 .deadline {gap:5px;font-weight:600}
 .row-actions {display:grid;justify-items:center;gap:4px}
 .row-actions .ship {font-size:12px;padding:3px 12px;min-height:27px;border-color:#bcdbfd;background:#f4f9ff;color:#1977db}
@@ -127,8 +137,6 @@ svg {vertical-align:middle;flex-shrink:0}
 .block dl+.button {margin-top:12px}
 .detail-head {padding-bottom:14px}
 .issue {background:var(--color-danger-soft);color:var(--color-danger);padding:10px;margin-bottom:14px}
-.more-list {display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.more-list .button {background:var(--color-soft);padding:9px;border-radius:4px}
 .end {margin-top:15px;justify-content:end}
 @media(min-width:1600px){
   #grid .product-art {width:64px;height:64px}
@@ -167,10 +175,10 @@ svg {vertical-align:middle;flex-shrink:0}
   #grid td,#grid th {display:block;width:100%!important;padding:4px!important;border:none}
   #grid td.empty-state {grid-column:1/-1}
   #grid .ops {grid-column:2/-1}
-  #grid .row-actions {display:flex;gap:12px}
+  #grid .row-actions {display:flex;flex-wrap:wrap;gap:8px}
   #grid .selection-cell {grid-row:1/3;grid-column:1}
   #grid .numeric {text-align:left}
-  #grid td.numeric::before {content:'实收 (USD)　';color:var(--muted)}
+
   #grid .checked {background:#f3f9ff}
   #grid tr:hover td {background:transparent}
 }
@@ -203,7 +211,7 @@ svg {vertical-align:middle;flex-shrink:0}
   #grid tr {grid-template-columns:22px minmax(0,1fr)}
   #grid td:not(.selection-cell,.empty-state) {grid-column:2;text-align:left}
   #grid .selection-cell {grid-row:1/10}
-  #grid .numeric div {display:inline;margin-left:10px}
+
   .combo {grid-template-columns:99px 1fr}
   .quick .actions {gap:6px}
   .quick .actions .button {padding-inline:8px}
@@ -278,4 +286,124 @@ svg {vertical-align:middle;flex-shrink:0}
   #grid .selection-cell {padding-top:6px!important}
   #grid thead tr:after {grid-column:2}
   #grid thead .selection-cell {grid-row:1}
+}
+
+/* 履约时限、商品编码与定制信息 */
+.limit {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;row-gap:0;color:#51637a}
+.limit span,.code-line>span {color:var(--muted);white-space:nowrap}
+.limit time {white-space:nowrap;font-variant-numeric:tabular-nums}
+.sku-info {min-width:0;flex:1}
+.code-line {display:flex;align-items:baseline;gap:5px;max-width:100%;font-size:12px;line-height:1.55}
+.code-line b {color:#465a72;font-weight:400;min-width:0;overflow-wrap:anywhere;user-select:all}
+.code-line .copy {flex:none;align-self:center}
+.eu-codes {display:flex;flex-wrap:wrap;column-gap:13px;margin-top:4px}
+.eu-codes .code-line>span {min-width:46px}
+.product .code-line>span {min-width:40px}
+#drawer .eu-codes {margin-top:12px}
+#grid .product {align-items:flex-start}
+#grid .product-art {margin-top:3px}
+#grid .product-name {line-height:1.5}
+.order-note {display:flex;align-items:center;text-align:left;white-space:normal;gap:6px;max-width:100%;color:#82430d;background:#fff6e3;border:1px solid #ffe2b6!important;border-radius:4px;line-height:1.5;font-size:12px;padding:4px 7px;margin:5px 0 0;min-height:0}
+.order-note strong {white-space:nowrap;font-weight:600}
+.order-note>span {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.order-note .print-art {width:34px;height:34px;border-radius:4px}
+.art-preview {margin:0 auto 15px;max-width:290px}
+.art-preview svg {width:100%;display:block}
+#grid .statusline {gap:6px}
+@media(min-width:1920px){
+  #grid .time,#grid.self .time {width:14%}
+  #grid .ord,#grid.self .ord {width:17%}
+  #grid .goods,#grid.self .goods {width:22%}
+  #grid .ops,#grid.self .ops {width:9%}
+  #grid .numeric,#grid.self .numeric {width:8%}
+  #grid.shipping:not(.direct) .logistics {width:13%}
+  #grid.self.shipping:not(.direct) .goods {width:20%}
+  #grid.self.shipping:not(.direct) .time {width:12%}
+  #grid.self.shipping:not(.direct) .ord {width:15%}
+  #grid .purchase {width:10%}
+  #grid.direct .time {width:15%}
+  #grid .limit {font-size:12px;gap:10px}
+  #grid .deadline {font-size:13px}
+  #grid .product .code-line {margin-top:1px}
+  #grid .eu-codes {gap:0 12px}
+  #grid .eu-codes .code-line {line-height:1.65}
+  #grid .product-art {width:70px;height:70px}
+}
+@media(min-width:1041px) and (max-width:1599px){
+  #grid .limit {gap:0 4px;line-height:1.55}
+  #grid .product {gap:6px}
+  #grid .product .code-line {gap:3px}
+  #grid .product .code-line>span {min-width:0}
+  #grid:is(.self,.shipping) .product {display:grid;grid-template-columns:46px 1fr}
+  #grid:is(.self,.shipping) .sku-zoom {grid-row:1}
+  #grid:is(.self,.shipping) .product-art {width:44px;height:44px}
+  #grid:is(.self,.shipping) .sku-info {display:contents}
+  #grid:is(.self,.shipping) .sku-info .code-line {grid-column:1/-1}
+  #grid:is(.self,.shipping) .product {row-gap:0;line-height:1.6}
+  #grid .order-note {flex-wrap:wrap}
+}
+
+/* 列表结算摘要，金额明细仍按原始项目展示 */
+.receipt {width:100%;max-width:205px;margin-left:auto;font-size:12px;line-height:17px;font-variant-numeric:tabular-nums}
+.fee-row,#grid .net {display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
+.fee-row>span {color:#57687e}
+.fee-row b {font-weight:500}
+.fee-row small {margin-left:4px;color:#718096;font-size:11px}
+.fee-row .promo {color:#b85b09}
+.fee-row.zero b {color:#929fb0}
+.fee-row.plus b {color:#148658}
+#grid .net {width:100%;margin-top:3px;padding:3px 0 0;border-top:1px dashed #d8e0ec;font-weight:600}
+#grid .net strong {font-size:15px}
+@media(min-width:1041px){
+  #grid table :is(th,td).numeric {width:clamp(182px,13vw,230px)!important;padding-block:8px}
+  #grid.self.shipping:not(.direct) .logistics {width:13%}
+  #grid.self.shipping:not(.direct) .goods {width:16%}
+  #grid.self.shipping:not(.direct) .ord {width:15%}
+  #grid.self.shipping:not(.direct) .time {width:12%}
+  #grid.self.shipping:not(.direct) .ops {width:8%}
+}
+@media(min-width:1041px) and (max-width:1399px){
+  #grid table :is(th,td).numeric {width:166px!important}
+  #grid .fee-row small {font-size:10px;margin-left:2px}
+}
+@media(max-width:1040px){
+  #grid td.numeric {grid-column:2/-1}
+  .receipt {margin:0;max-width:320px}
+}
+.more-list {position:fixed;z-index:1000;min-width:132px;padding:4px;background:white;border:1px solid var(--line);border-radius:6px;box-shadow:0 5px 18px #172e4d24;max-height:calc(100vh - 16px);overflow:auto}
+.more-list .button {display:block;width:100%;text-align:left;padding:7px 12px;border-radius:4px;color:var(--color-text);font-size:13px}
+.more-list .button:hover,.more-list .button:focus-visible {background:var(--pale);color:var(--blue);text-decoration:none}
+.more-list .button-delete,.more-list .button-delete:hover {color:var(--color-danger)}
+.button.sku-zoom {padding:0;border:0;background:none;cursor:zoom-in;flex:none;align-self:start;border-radius:5px}
+.sku-zoom:hover .product-art {outline:1px solid var(--blue)}
+.sku-large {text-align:center;overflow-wrap:anywhere}
+.sku-large .product-art {width:min(100%,58vh);height:auto;aspect-ratio:1;margin:auto}
+.sku-large p {margin-top:12px}
+
+
+#grid .waybill {line-height:1.55;font-variant-numeric:tabular-nums}
+#grid .waybill .muted {font-size:12px}
+#grid .track-link {padding:2px 0;min-height:0;margin-top:2px;color:var(--blue)}
+.tracking-list {list-style:none;padding:0 0 0 6px;margin:16px 0 0}
+.tracking-list li {position:relative;padding:0 0 20px 20px;border-left:1px solid var(--line);line-height:1.55}
+.tracking-list li:last-child {border-color:transparent;padding-bottom:0}
+.tracking-list li:before {content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:#c1cbd9;box-shadow:0 0 0 3px white}
+.tracking-list li:first-child {color:var(--blue);font-weight:600}
+.tracking-list li:first-child:before {background:var(--blue);box-shadow:0 0 0 4px var(--pale)}
+.tracking-list time {display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+@media(min-width:1041px){
+  #grid.direct.shipping.split-logistics .time {width:12%}
+  #grid.direct.shipping.split-logistics .ord {width:15%}
+  #grid.direct.shipping.split-logistics .goods {width:18%}
+  #grid.direct.shipping.split-logistics .logistics {width:13%}
+  #grid.direct.shipping.split-logistics .ops {width:8%}
+  #grid.direct.self.shipping.split-logistics .goods {width:16%}
+  #grid.direct.self.shipping.split-logistics .purchase {width:9%}
+}
+@media(min-width:1041px) and (max-width:1399px){
+  #grid.direct.shipping.split-logistics .order-no {flex-wrap:wrap}
+  #grid.direct.shipping.split-logistics .ops {width:9%}
+  #grid.direct.self.shipping.split-logistics .ord {width:13%}
+  #grid.direct.self.shipping.split-logistics .logistics {width:12%}
+  #grid.direct.self.shipping.split-logistics .time {width:11%}
 }
