@@ -1,0 +1,281 @@
+/* 订单工作台继承 styles.css 的色板、按钮、表单及表格。 */
+[hidden] {display:none!important}
+:root {--blue:var(--color-primary);--line:var(--color-line);--muted:var(--color-muted);--pale:var(--color-primary-soft)}
+svg {vertical-align:middle;flex-shrink:0}
+.masthead-content,.workspace-name,#menus,#menus a,.quick,.batch,.tabs-bar,#tabs,.location,.statusline,.product,.deadline,.orders .actions,#sort,.end {display:flex;align-items:center}
+.workspace-name {font-size:16px;gap:9px;white-space:nowrap;margin-right:22px}
+#brand {background:var(--blue);color:white;width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+#menus {gap:24px;height:100%}
+#menus a {text-decoration:none;color:var(--color-text);font-weight:500;gap:7px;height:100%;border-bottom:3px solid transparent;padding:3px 4px 0;font-size:14px;white-space:nowrap}
+#menus a:hover,#menus a[aria-current] {color:var(--blue);border-color:var(--blue);font-weight:600}
+.red {display:inline-block;font-size:11px;line-height:17px;text-align:center;min-width:17px;padding:0 5px;color:white;background:#ef5459;border-radius:10px;font-weight:600}
+.top-nav {margin-left:auto;gap:8px}
+.top-nav .shop {position:relative}
+#shop-icon {position:absolute;top:50%;left:10px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+#shop {padding-left:32px}
+.top-nav [data-prd] {margin-left:8px;border-left:1px solid var(--line);padding-left:16px}
+.page-heading {margin:0 0 12px}
+.page-heading .count {border:1px solid #dfe5ec;background:transparent}
+#guidance {gap:10px}
+#guidance .button,#tools .button,#search,#expand,.row-actions button,.note,#popup .button {display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#guidance .button {background:transparent;border:0;padding:4px 6px}
+#guidance svg {color:var(--blue)}
+#filters {padding:14px 16px;margin-bottom:12px}
+.quick {display:grid;grid-template-columns:minmax(290px,2.4fr) minmax(130px,1fr) minmax(132px,1fr) minmax(145px,1.05fr) auto;gap:14px}
+.quick select,.quick input,.top-nav select,.button:not(.button-text) {border-color:#dbe2eb}
+.quick .field:not(.combo) select {height:34px}
+.combo {display:grid;grid-template-columns:112px 1fr;gap:0}
+.combo input {border-radius:0 4px 4px 0;height:34px}
+.combo select {border-radius:4px 0 0 4px;border-right:none;background:var(--color-soft);height:34px}
+.field select {cursor:pointer}
+.field select:disabled {opacity:.85;cursor:default}
+.field :is(select,input):focus {outline:1px solid var(--blue);outline-offset:0;z-index:1}
+#expand {margin-left:3px}
+#extra {border-top:1px dashed var(--line);margin-top:14px;padding:12px 0 0}
+#conditions {margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+#conditions span {border-radius:4px;background:var(--pale);color:#2367b0;font-size:12px;padding:3px 8px;overflow-wrap:anywhere}
+#filter-error:not(:empty) {margin-top:8px;color:var(--color-danger)}
+.tabs-bar,.batch {padding:0 16px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tabs-bar {border-bottom:1px solid var(--line)}
+#tabs {gap:24px;flex-wrap:wrap}
+#tabs .tab {height:47px;min-height:0;padding:2px 2px 0;border-style:none none solid;border-radius:0;border-bottom:2px solid transparent;font-size:14px;display:flex;gap:6px;align-items:center}
+#tabs .tab span {font-size:12px;color:var(--muted);background:#f1f4f8;padding:0 6px;border-radius:9px}
+#tabs .tab[aria-pressed=true] {border-color:var(--blue);color:var(--blue);font-weight:600}
+#tabs .tab[aria-pressed=true] span {color:var(--blue);background:var(--pale)}
+#tabs .tab span.alert {background:var(--color-danger-soft)}
+#sort {flex-direction:row;gap:0}
+#sort select {border:none;width:auto;color:#53657c;font-size:12px;padding-inline:5px}
+.batch {padding-block:10px}
+.batch .button {font-size:12px}
+.sel-count {color:var(--muted);font-size:12px;margin-left:4px}
+.sel-count b,.button-text {color:#1977db}
+.muted,.row-actions span {color:var(--muted)}
+.alert {color:var(--color-danger)!important}
+.warn {color:var(--color-warning)!important}
+.button.button-primary {border-color:var(--blue)}
+#grid {border-top:1px solid var(--line)}
+#grid th {color:#52657e}
+#grid td {vertical-align:middle;line-height:1.75;overflow-wrap:anywhere}
+#grid .selection-cell {width:40px;padding-left:14px}
+#grid .goods {width:24%}
+#grid .ord {width:21%}
+#grid .dest {width:auto}
+#grid .time {width:16%}
+#grid .numeric {width:10%}
+#grid .ops {text-align:center;width:12%}
+#grid.direct .goods {width:21%}
+#grid.direct .ord {width:19%}
+#grid.direct .time {width:14%}
+#grid.direct .ops {width:10%}
+#grid:is(.self,.shipping) .goods {width:20%}
+#grid:is(.self,.shipping) .ord {width:18%}
+#grid:is(.self,.shipping) .time {width:13%}
+#grid:is(.self,.shipping) .ops {width:10%}
+#grid:is(.self,.shipping) .numeric {width:9%}
+#grid .logistics {width:16%}
+#grid .purchase {width:12%}
+#grid.self.shipping :is(.goods,.ord) {width:17%}
+#grid.self.shipping .logistics {width:14%}
+#grid.self.shipping .purchase {width:10%}
+#grid.self.shipping .ops {width:9%}
+#grid.self.shipping .numeric {width:8%}
+#grid .checked td {background:#f3f9ff}
+#grid .button-text {font-size:12px;line-height:1.45}
+.product {gap:12px}
+.product-art {display:block;width:56px;height:56px;border-radius:5px}
+.product-name,.amount {font-size:13px;font-weight:600}
+.qty {margin-left:7px;white-space:nowrap}
+.order-no {display:flex;gap:4px;align-items:center}
+#grid .order-id {color:var(--color-text);font-size:13px;font-weight:600;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:0}
+#grid .order-id:hover {color:var(--blue)}
+.copy {padding:1px;color:#8596aa;vertical-align:middle}
+.copy svg {display:block}
+.location,.statusline {gap:6px;flex-wrap:wrap}
+.location {font-weight:500}
+.location .badge {margin-left:3px}
+.normal {color:#386caa;background:#edf5ff}
+.fast {color:#794bb8;background:#f3edff}
+.flag {height:12px;width:18px;border-radius:2px;box-shadow:0 0 0 .5px #0001}
+.DE {background:linear-gradient(#30323b 33%,#e94541 33% 66%,#ffc744 66%)}
+.FR {background:linear-gradient(90deg,#224a99 33%,white 33% 66%,#ed5050 66%)}
+.IT {background:linear-gradient(90deg,#139061 33%,white 33% 66%,#ed5050 66%)}
+.NL {background:linear-gradient(#c0464d 33%,white 33% 66%,#284b8c 66%)}
+.ES {background:linear-gradient(#ca2732 25%,#ffce42 25% 75%,#ca2732 75%)}
+.GB {background:linear-gradient(90deg,transparent 42%,#c22a42 42% 58%,transparent 58%),linear-gradient(transparent 39%,#c22a42 39% 61%,transparent 61%),linear-gradient(32deg,transparent 43%,white 43% 57%,transparent 57%),linear-gradient(-32deg,transparent 43%,white 43% 57%,transparent 57%),#284982}
+.dot-state {display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.dot-state::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.waiting {color:#af6900}.failed {color:var(--color-danger)}.cancelled {color:var(--muted)}.ok {color:var(--color-success)}
+.statusline .note {max-width:110px;overflow:hidden;text-overflow:ellipsis;display:block;color:#63768f;text-align:left}
+.note svg {margin-right:3px}
+.deadline {gap:5px;font-weight:600}
+.row-actions {display:grid;justify-items:center;gap:4px}
+.row-actions .ship {font-size:12px;padding:3px 12px;min-height:27px;border-color:#bcdbfd;background:#f4f9ff;color:#1977db}
+.row-actions .ship:hover {background:var(--pale)}
+#toast {position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:var(--color-text);color:white;border-radius:6px;padding:10px 20px;box-shadow:0 4px 20px #17314b22;z-index:10}
+#drawer {width:min(498px,96vw)}
+#popup {width:min(510px,94vw)}
+:is(#drawer,#popup) .dialog-heading {display:flex;justify-content:space-between;align-items:center;background:white;position:sticky;top:0;z-index:1}
+:is(#drawer,#popup) .dialog-content {padding:16px 20px 20px;overflow-wrap:anywhere}
+.block h3 {margin:0 0 10px;font-size:14px}
+.block {padding-block:16px;border-top:1px solid var(--line)}
+.block:first-child {padding-top:0;border:0}
+.block:last-child {padding-bottom:0}
+.block dl {display:grid;grid-template-columns:110px 1fr;margin:8px 0 0;gap:8px}
+.block dt {color:var(--muted)}
+.block dd {margin:0;white-space:pre-wrap}
+.block ol {padding-left:16px;line-height:2;margin:0}
+.block dl+.button {margin-top:12px}
+.detail-head {padding-bottom:14px}
+.issue {background:var(--color-danger-soft);color:var(--color-danger);padding:10px;margin-bottom:14px}
+.more-list {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.more-list .button {background:var(--color-soft);padding:9px;border-radius:4px}
+.end {margin-top:15px;justify-content:end}
+@media(min-width:1600px){
+  #grid .product-art {width:64px;height:64px}
+  #grid td {line-height:1.85}
+  #grid .goods {width:23%}
+}
+@media(max-width:1399px){
+  #grid td,#grid th {padding-inline:7px}
+  #grid .selection-cell {width:32px}
+  #grid .product {gap:8px}
+  #grid .product-art {width:48px;height:48px}
+  #grid .order-id {font-size:12px}
+  #grid.self.shipping .order-no {flex-wrap:wrap}
+  #tabs {gap:16px}
+  #tabs .tab {font-size:13px}
+}
+@media(max-width:1150px){
+  .quick {grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .combo {grid-column:span 2}
+  .quick .actions {grid-column:span 3;justify-content:end}
+  .workspace-name {margin-right:0}
+  #menus {gap:10px}
+  #tabs {gap:10px}
+}
+@media(max-width:1040px){
+  .masthead {height:auto}
+  .masthead-content {flex-wrap:wrap;gap:8px;padding-block:8px 0}
+  .top-nav {order:1}
+  #menus {order:2;width:100%;height:40px}
+  #grid table {min-width:0}
+  #grid thead,#grid tbody {display:block}
+  #grid tr {display:grid;grid-template-columns:28px 1.15fr 1fr 1fr;padding:8px;border-bottom:1px solid var(--line);align-items:start}
+  #grid thead tr {background:var(--color-soft);align-items:center}
+  #grid thead th:not(:first-child) {display:none}
+  #grid thead tr:after {content:"全选本页";color:var(--muted)}
+  #grid td,#grid th {display:block;width:100%!important;padding:4px!important;border:none}
+  #grid td.empty-state {grid-column:1/-1}
+  #grid .ops {grid-column:2/-1}
+  #grid .row-actions {display:flex;gap:12px}
+  #grid .selection-cell {grid-row:1/3;grid-column:1}
+  #grid .numeric {text-align:left}
+  #grid td.numeric::before {content:'实收 (USD)　';color:var(--muted)}
+  #grid .checked {background:#f3f9ff}
+  #grid tr:hover td {background:transparent}
+}
+@media(max-width:760px){
+  .workspace-name {font-size:14px}
+  .top-nav {flex-wrap:wrap;gap:5px}
+  .top-nav [data-prd] {margin:0;padding:0;border:0}
+  .top-nav .button {padding-inline:5px}
+  .quick {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick .actions {grid-column:span 2;justify-content:start}
+  #grid tr {grid-template-columns:24px minmax(0,1fr) minmax(0,1fr)}
+  #grid td.goods,#grid td.dest {grid-column:2/-1}
+  #grid .selection-cell {grid-row:1/9}
+  #grid td.ord {grid-column:2/-1}
+  #grid .numeric {text-align:end}
+  #tabs .tab {height:34px}
+  #tabs {column-gap:12px;row-gap:0}
+  #sort {display:none}
+  .page-heading {gap:4px}
+  #filters,.batch,.tabs-bar {padding:10px}
+  .sel-count {margin-left:0}
+  .panel-footer {padding-inline:10px}
+}
+@media(max-width:590px){
+  .top-nav {width:100%;justify-content:start;margin:0}
+  .top-nav select,.top-nav .button {font-size:12px;padding-inline:4px}
+  .top-nav #shop {padding-left:5px}
+  #shop-icon {display:none}
+  .quick .field input,.quick .field select {font-size:12px}
+  #grid tr {grid-template-columns:22px minmax(0,1fr)}
+  #grid td:not(.selection-cell,.empty-state) {grid-column:2;text-align:left}
+  #grid .selection-cell {grid-row:1/10}
+  #grid .numeric div {display:inline;margin-left:10px}
+  .combo {grid-template-columns:99px 1fr}
+  .quick .actions {gap:6px}
+  .quick .actions .button {padding-inline:8px}
+  #guidance {gap:0}
+  .block dl {grid-template-columns:88px 1fr}
+}
+/* 直发订单保留整段收件信息。出库后把运单和对应时间放在同一列。 */
+@media(min-width:1041px){
+  #grid.direct .dest {line-height:1.55}
+  #grid.direct .dest .location {margin-bottom:2px}
+  #grid.direct.shipping .time {width:17%}
+  #grid.direct .ord {width:17%}
+  #grid.direct .goods {width:19%}
+  #grid.direct .purchase {width:10%}
+  #grid.direct .ops {width:9%}
+  #grid.direct .numeric {width:8%}
+  #grid.direct.self .time {width:14%}
+  #grid.direct.self.shipping .time {width:16%}
+  #grid.direct.self .ord {width:15%}
+  #grid.direct.self .goods {width:17%}
+  #grid.direct.self .ops {width:8%}
+  #grid.direct.self .numeric {width:8%}
+  #grid.direct.self .order-no {flex-wrap:nowrap}
+  #grid.direct .dest {padding-right:14px}
+  #grid.direct .time {line-height:1.6}
+}
+@media(min-width:1041px) and (max-width:1220px){
+  #grid:is(.self,.shipping) .product {gap:4px}
+  #grid:is(.self,.shipping) .product-art {width:38px;height:38px}
+  #grid:is(.self,.shipping) .product-name {font-size:12px}
+  #grid:is(.self,.shipping) .order-no {flex-wrap:wrap}
+  #grid:is(.self,.shipping) .ops {width:10%}
+  #grid:is(.self,.shipping) .numeric {width:9%}
+  #grid:is(.self,.shipping) .purchase {width:11%}
+  #grid:is(.self,.shipping) .ord {width:16%}
+  #grid:is(.self,.shipping) .copy {display:inline}
+  #grid:is(.self,.shipping) .row-actions .ship {padding-inline:6px}
+}
+#popup a.button {text-decoration:none}
+#grid td .note {max-width:98px}
+#grid .time .muted {margin-bottom:1px}
+@media(min-width:761px){
+  #conditions .compact-condition,#conditions:not(:has(span:not(.compact-condition))) {display:none}
+}
+@media(max-width:760px){
+  #filters:has(#extra[hidden]) .quick>label {display:none}
+  .quick:has(#expand[aria-expanded="true"]) > label:last-of-type {grid-column:span 2}
+  .tabs-bar {padding-block:3px}
+  .batch {gap:6px;align-items:flex-start}
+  #bulk {display:contents}
+  .batch .button {padding-inline:7px}
+  .batch .button-text {padding-inline:0}
+  .batch {justify-content:start}
+  #tools {margin-left:auto}
+  #grid .product {gap:8px}
+  #grid tr {padding:6px 8px}
+  #grid td {line-height:1.55}
+}
+@media(max-width:590px){
+  .workspace-name,.page-heading .count {display:none}
+  .top-nav {justify-content:space-between}
+  .masthead-content {gap:3px}
+  .page-heading h1 {font-size:17px}
+  #guidance {font-size:12px}
+  .quick {gap:6px}
+  #grid td.time {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #grid .row-actions {justify-content:space-between;padding-right:10px}
+  .batch .button {padding-inline:5px}
+  #grid .statusline {display:flex}
+  #grid .ord {display:flex;flex-wrap:wrap;gap:0 10px}
+  #grid .order-no {width:100%}
+  #grid .selection-cell {padding-top:6px!important}
+  #grid thead tr:after {grid-column:2}
+  #grid thead .selection-cell {grid-row:1}
+}
