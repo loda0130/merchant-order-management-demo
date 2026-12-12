@@ -407,3 +407,5 @@ svg {vertical-align:middle;flex-shrink:0}
   #grid.direct.self.shipping.split-logistics .logistics {width:12%}
   #grid.direct.self.shipping.split-logistics .time {width:11%}
 }
+
+#grid .track-latest {width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;font-size:12px;line-height:1.6;color:#465a72}

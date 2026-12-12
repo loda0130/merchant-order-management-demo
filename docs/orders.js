@@ -271,12 +271,13 @@
     const item=(l,no)=>`<div class="waybill"><span class="muted">${l}物流单号</span>
       <div>${no?esc(no)+' '+copy(no,'复制'+l+'物流单号'):'暂未生成'}</div></div>`;
     const carrier=`<div class="muted">${esc(r.carrier)}${r.type==='海外仓'?'':r.picked?' · 已揽收':r.pickup?' · 待揽收':' · 未揽收'}</div>`;
-    if(r.type==='海外仓')return carrier+item('国际',r.international);
-    return carrier+(consolidated(r)?item('国内',r.domestic):'')+item('国际',r.international)+
-      (r.international?btn('tracking','查看轨迹','button-text track-link','aria-haspopup="dialog"'):'');
+    const bills=carrier+(consolidated(r)?item('国内',r.domestic):'')+item('国际',r.international);
+    if(!r.international)return bills;
+    const latest=esc(trackingEvents(r)[0][1]);
+    return bills+`<div class="track-latest" title="${latest}">${latest}</div>`+
+      btn('tracking','查看轨迹','button-text track-link','aria-haspopup="dialog"');
   }
-  function tracking(r){
-    if(!r?.international || r.stage!==sent)return;
+  function trackingEvents(r){
     const hub=consolidated(r);
     const start=hub?r.arrivalAt:r.onlineAt;
     const events=[];
@@ -293,10 +294,14 @@
       }
     }else if(r.status==='运输前取消')events.push([null,'运输前已取消']);
     else events.push([null,r.pickup?'已申请揽收，等待承运商收件':'等待承运商更新首条物流轨迹']);
+    return events.reverse();
+  }
+  function tracking(r){
+    if(!r?.international || r.stage!==sent)return;
     const info=[['子订单号',esc(r.id)],['国际物流单号',esc(r.international)+' '+copy(r.international,'复制国际物流单号')],['目的国',esc(r.country)]];
-    if(!hub)info.push(['承运商',esc(r.carrier)]);
+    if(!consolidated(r))info.push(['承运商',esc(r.carrier)]);
     show('popup','国际物流轨迹',pairs(info)+`<p class="muted">模拟轨迹 · 最新记录在前</p>
-      <ol class="tracking-list">${events.reverse().map(([ts,label])=>`<li>${esc(label)}${ts?`<time>${date(ts,true)}</time>`:''}</li>`).join('')}</ol>`);
+      <ol class="tracking-list">${trackingEvents(r).map(([ts,label])=>`<li>${esc(label)}${ts?`<time>${date(ts,true)}</time>`:''}</li>`).join('')}</ol>`);
   }
   function actions(r){
     const primary=open(r)&&r.status!=='待揽收'?btn('ship','标记发货','ship'):
